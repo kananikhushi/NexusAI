@@ -92,7 +92,7 @@ We work as a **3-member cross-functional team** with **rotational ownership**:
 ## Local Setup (Gradual & Zero-Cost)
 
 NexusAI is built with **100% zero-cost, open-source, locally runnable** tools, introducing dependencies only in the phase that needs them:
-1. **Phase 1A (Next):** Dataset Understanding & Exploratory Data Analysis (UCI Online Retail + synthetic stock/supplier/policy design).
+1. **Phase 1A (Current):** Dataset Understanding & Exploratory Data Analysis (Dunnhumby — The Complete Journey in `data/raw/`).
 2. **Phase 1B+:** Copy `.env.example` to `.env`, start PostgreSQL via Docker Compose, run Alembic migrations, and launch FastAPI + React.
 3. **Phase 3+:** Enable `pgvector` in PostgreSQL for RAG; select free/local LLM in Phase 3/4 (`ADR-005`).
 

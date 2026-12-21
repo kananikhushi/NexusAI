@@ -16,7 +16,7 @@
 | Phase | Target | Focus & Key Deliverables | Acceptance Criteria |
 | :--- | :--- | :--- | :--- |
 | **Phase 0** *(Done)* | Week 0 | Foundation docs, `.gitignore`, `.env.example`, zero-cost & `pgvector` alignment | All 10 foundation files reviewed and verified. |
-| **Phase 1A** *(Next)* | Week 1 | **Dataset Understanding & EDA:** Inspect UCI Online Retail, data quality audit, design matching synthetic stock/supplier/lead-time/policy data | Shared EDA notebook + data dictionary + synthetic data generator prototype verified by all 3 members. |
+| **Phase 1A** *(In Progress)* | Week 1 | **Dataset Understanding & EDA:** Inspect Dunnhumby (8 CSVs), validate join cardinality & quality, design synthetic stock/supplier/policy schema | Shared EDA notebooks + data dictionary + join/quality report verified by all 3 members. |
 | **Phase 1B** | Weeks 1–2 | **Core Platform:** Docker (`PostgreSQL`), Auth/RBAC, Alembic migrations, CSV/PDF upload & validation, React shell | Valid CSV imports; invalid/duplicate rows reported; cross-business access blocked by Pytest. |
 | **Phase 2** | Weeks 3–4 | **ML & Dashboard:** Sales Forecast, Demand Forecast, RFM Segmentation, MLflow (local), SHAP, Recharts Dashboard | Dashboard totals match SQL; 3 ML models evaluated vs baselines and callable via Python. |
 | **Phase 3** | Week 5 | **RAG (`pgvector`):** Enable `pgvector`, PDF extraction, chunking, local Sentence Transformers embeddings, cited Q&A, RAGAS baseline | Answers cite doc/page; abstains when evidence missing; RAGAS baseline logged. |
@@ -26,15 +26,15 @@
 
 ---
 
-## Active Backlog: Phase 0 → Phase 1A
-- [x] Create and verify all 10 foundation files with zero-cost & gradual rules
-- [ ] Initialize shared GitHub repository and branch protection on `main`
-- [ ] **Phase 1A (Immediate Next):** Dataset Understanding & EDA (before Auth, DB migrations, or Frontend)
-  - **Common Learning Session:** Retail KPIs, time-series split rules (preventing leakage), RFM concepts, and synthetic data alignment.
-  - **M1:** Transaction & product EDA (missing IDs, returns/cancellations, date coverage, outliers).
-  - **M2:** Customer & seasonality EDA (purchase frequency, monetary distribution, category trends).
-  - **M3:** Synthetic data prototype (matching stock levels, suppliers, lead times, safety stock, and sample policy PDFs).
-  - **Knowledge Checkpoint:** Walk through the combined EDA notebook together and sign off on the data schema before Phase 1B.
+## Active Backlog: Phase 1A (Dataset Understanding & EDA)
+- [x] Move all 8 Dunnhumby CSVs to `data/raw/` and verify `.gitignore` exclusion
+- [x] Record `ADR-007` (Dunnhumby candidate + data engineering rules)
+- [ ] Approve shared `.venv`, minimal EDA dependencies, and Day 1 plan
+- [ ] **Common Exercises (All 3 Members):** CSV inspection, Pandas/NumPy basics, profiling/cleaning, missing/duplicates, dtypes/memory optimization, joins/cardinality, KPIs/plots, RFM & time-series basics
+- [ ] **M1 Slice:** `transaction_data.csv` deep-dive (quantities, negative discounts, basket/line-item duplicates, `DAY`/`WEEK_NO` coverage)
+- [ ] **M2 Slice:** `product.csv` + chunked `causal_data.csv` (`display`/`mailer` impact, placeholder strings, dtype optimization)
+- [ ] **M3 Slice:** `hh_demographic.csv` + `campaign_*` + `coupon*` (801 vs 2,500 household coverage, RFM prototype, redemption rates)
+- [ ] **Knowledge Checkpoint:** Cross-review all notebooks and verify every member can explain schemas, join cardinality, and quality findings before Phase 1B.
 
 ---
 

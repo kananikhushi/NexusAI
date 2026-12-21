@@ -36,11 +36,11 @@ Small and medium e-commerce/retail businesses often track sales, inventory, cust
 
 ---
 
-## 3. Data Strategy (SOW Section 4)
-- **Primary Candidate Dataset:** UCI Online Retail (alternative: M5 forecasting dataset).
-- **Required Transaction Fields:** Order date, product ID, customer ID, quantity, price.
-- **Synthetic Data:** Clearly labelled synthetic stock levels, suppliers, lead times, and policy/agreement PDFs using matching product/supplier IDs.
-- **Privacy:** Avoid unauthorized personal data; never join unrelated datasets without matching keys.
+## 3. Data Strategy (SOW Section 4 & `ADR-007`)
+- **Primary Candidate Dataset:** **Dunnhumby — The Complete Journey** (8 CSVs in `data/raw/`, subject to Phase 1A EDA validation; license verification pending).
+- **Available Signals:** Transactions (`transaction_data.csv`), products (`product.csv`), household demographics (`hh_demographic.csv`), store promos (`causal_data.csv`), campaigns (`campaign_desc.csv`, `campaign_table.csv`), and coupons (`coupon.csv`, `coupon_redempt.csv`).
+- **Synthetic Data (Designed After EDA):** Clearly labelled synthetic stock levels, suppliers, lead times, safety stock, and policy/agreement PDFs using matching `PRODUCT_ID` / `MANUFACTURER` keys.
+- **Privacy & Integrity:** Avoid unauthorized personal data; preserve `DAY` and `WEEK_NO` without inventing fake historical dates; validate join cardinality before merging.
 
 ---
 

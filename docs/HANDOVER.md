@@ -5,21 +5,19 @@ Update this file at the end of every work session or role rotation so any teamma
 ---
 
 ## Current State
-- **Phase:** Phase 0 — Project Foundation & Shared Memory Setup (Completed & Pushed)
+- **Phase:** Phase 1A — Dataset Understanding & EDA (Day 1 Setup)
 - **What Was Done:**
-  - Reviewed [NexusAI_Final_Scope_of_Work.docx](NexusAI_Final_Scope_of_Work.docx), finalized `PostgreSQL + pgvector`, locked the **zero-cost constraint**, and adopted **gradual dependency introduction**.
-  - Created and verified all 10 foundation files (`README.md`, `AGENTS.md`, `.gitignore`, `.env.example`, `docs/*.md`).
-  - Initialized Git on `main`, committed all 11 foundation files (`19c909e`), and pushed to `https://github.com/kananikhushi/NexusAI.git`.
+  - Phase 0 committed and pushed to `https://github.com/kananikhushi/NexusAI.git` (`main`).
+  - Moved all 8 Dunnhumby CSVs to `data/raw/` with verified byte sizes and `.gitignore` exclusion.
+  - Recorded `ADR-007` (Dunnhumby candidate, attribution, pending license check, and data engineering rules).
 - **What Is NOT Done Yet (By Design):**
-  - No application code, dependencies, or Docker/database setup has been performed yet.
+  - Virtual environment creation, dependency installation, EDA notebooks, synthetic data generation, and DB/app implementation are awaiting Day 1 approval.
 
 ---
 
 ## Immediate Next Steps
-1. **Team Onboarding:** Invite the other two members (`M2`, `M3`) as GitHub collaborators, have all three clone `https://github.com/kananikhushi/NexusAI.git`, and follow the manual PR + 2-member approval workflow on GitHub Free.
-2. **Phase 1A — Dataset Understanding & EDA (Before Auth, DB Migrations, or Frontend):**
-   - Hold Common Learning Session on UCI Online Retail, time-series split rules, and RFM concepts.
-   - Complete M1, M2, and M3 EDA/synthetic-data slices on feature branches and review together before starting Phase 1B.
+1. **Review & Approve Phase 1A Day 1 Setup:** Confirm `.venv` + minimal EDA dependencies (`pandas`, `numpy`, `matplotlib`, `jupyter`) and commit documentation updates.
+2. **Execute Day 1 Common Learning & Exercises:** All 3 members set up `.venv`, complete common exercises, and begin M1/M2/M3 Dunnhumby EDA slices on feature branches.
 
 ---
 

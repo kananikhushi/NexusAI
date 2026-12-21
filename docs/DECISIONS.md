@@ -55,3 +55,24 @@ Log every major technical or architectural decision here so all developers and A
 - **Decision:** All development must remain 100% zero-cost (no paid APIs, no OpenAI keys, no paid subscriptions or paid hosting). Dependencies (`pgvector`, MLflow, Langfuse, MCP, Redis, A2A) are introduced only in the phase that requires them.
 - **Why:** Eliminates financial barriers, avoids overengineering, and keeps the local setup lightweight for all three developers.
 - **Trade-offs:** Local models may require careful prompt/context sizing (addressed by Context Engineering and Model Routing in Phases 5–6).
+
+---
+
+### ADR-007: Dunnhumby — The Complete Journey as Primary Dataset Candidate
+- **Date:** 2026-12-21
+- **Status:** Accepted (Subject to Phase 1A EDA Validation)
+- **Decision:** Use **Dunnhumby — The Complete Journey** (8 CSV files in `data/raw/`, excluded from Git) as our primary transaction, product, household, and promotional dataset candidate instead of UCI Online Retail.
+- **Source, Scale & Attribution:** Dunnhumby (*The Complete Journey*, household-level grocery retail dataset; license/terms verification pending before public/demo release):
+  - `transaction_data.csv` (141,742,346 B | 2,595,732 rows)
+  - `causal_data.csv` (695,858,427 B | 36,786,524 rows)
+  - `product.csv` (6,429,896 B | 92,353 rows)
+  - `coupon.csv` (2,822,804 B | 124,548 rows)
+  - `campaign_table.csv` (95,874 B | 7,208 rows)
+  - `coupon_redempt.csv` (54,108 B | 2,318 rows)
+  - `hh_demographic.csv` (44,349 B | 801 rows)
+  - `campaign_desc.csv` (540 B | 30 rows)
+- **Data Engineering Rules:**
+  - Preserve original `DAY` and `WEEK_NO` fields; never assign arbitrary calendar dates as real historical dates (label any future simulated dates as synthetic).
+  - Do not blindly drop negative discounts, zero quantities, duplicate-looking rows, or households without demographics—investigate business meaning first.
+  - Validate join keys and cardinality before merging to prevent row multiplication and inflated revenue.
+  - Process `causal_data.csv` memory-efficiently via chunking, selective columns, and optimized dtypes.
